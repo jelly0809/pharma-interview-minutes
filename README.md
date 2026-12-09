@@ -61,9 +61,7 @@ pharma-interview-minutes/
 │   └── word-format.md
 └── scripts/
     ├── build_memo_docx.py
-    ├── docx_memo_audit.py
-    ├── render_docx_word.ps1
-    └── render_docx_windows.py
+    └── docx_memo_audit.py
 ```
 
 ## 安装
@@ -98,7 +96,7 @@ python -m pip install -r requirements.txt
 5. 生成结构化 JSON。
 6. 运行 `build_memo_docx.py` 生成 Word。
 7. 运行 `docx_memo_audit.py` 检查结构和禁用表达。
-8. 渲染 Word 为 PDF/PNG，逐页检查版式。
+8. 在 Word 中打开最终 DOCX，检查版式和分页。
 
 ## 生成 Word
 
@@ -124,17 +122,11 @@ python scripts/docx_memo_audit.py \
 - `warnings` 表示需要人工判断的线索。
 - `pass: true` 只表示已启用的机器检查通过。
 
-## 渲染检查
+## Word 交付检查
 
-Windows + Microsoft Word：
+最终只交付 `.docx`。在 Word 中打开文件，检查分页、页脚、页码、字体和段落层级。
 
-```powershell
-.\scripts\render_docx_word.ps1 `
-  -Docx "访谈纪要.docx" `
-  -OutputDir "rendered"
-```
-
-也可以使用 [references/runtime-playbook.md](references/runtime-playbook.md) 中的 LibreOffice 方案。
+不要生成、保存或附送 PDF。PDF 不是本 Skill 的交付物。
 
 ## Word 模板
 
@@ -156,7 +148,7 @@ Windows + Microsoft Word：
 - 运行 Skill frontmatter 校验。
 - 用一份无敏感信息的样例生成 DOCX。
 - 运行审查脚本。
-- 用 Word 渲染并逐页检查。
+- 在 Word 中打开 DOCX 并检查最终版式。
 - 确认 `assets/`、`references/` 和示例中不含真实访谈内容或秘密。
 
 ## License

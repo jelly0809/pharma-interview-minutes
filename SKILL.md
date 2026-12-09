@@ -28,7 +28,7 @@ description: 生成药企、医药行业、KOL 专家和内部管理层访谈纪
 7. 对照原始访谈稿、优秀样例和最终 Word 复核。机器审查执行：
    `python scripts/docx_memo_audit.py --docx "访谈纪要.docx" --source "source.docx"`
    完整验收项见 [质量门禁](references/quality-gates.md)。
-8. 渲染 DOCX 并逐页检查字体、字号、颜色、行距、分页、页脚、页码、截断和空白页。版式规则见 [Word 版式](references/word-format.md)，运行方法见 [运行手册](references/runtime-playbook.md)。
+8. 在 Word 中打开最终 DOCX，检查字体、字号、颜色、行距、分页、页脚、页码、截断和空白页。版式规则见 [Word 版式](references/word-format.md)，运行方法见 [运行手册](references/runtime-playbook.md)。不要导出或交付 PDF。
 
 ## 标题规则
 
@@ -58,4 +58,5 @@ description: 生成药企、医药行业、KOL 专家和内部管理层访谈纪
 
 - 公开仓库中的模板不得包含真实访谈正文、人名、公司项目、内部数据或逐字稿。
 - 无法从公开来源确认专名时，按用户指定保留 ASR 识别写法，不在正式纪要中添加“疑似”或“待核”。
-- 机器审查通过不代表内容完整或版式正确。必须完成逐段内容核对和逐页视觉检查。
+- 机器审查通过不代表内容完整或版式正确。必须完成逐段内容核对，并在 Word 中检查最终文档。
+- 最终交付物只有 DOCX。不得生成、保存或附送 PDF。

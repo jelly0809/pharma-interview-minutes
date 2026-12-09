@@ -2,7 +2,8 @@
 
 The checks cover structure, visible wording, source-token retention and the
 recurring Word formatting rules. They do not prove semantic completeness or
-visual pagination correctness; those still require source review and a render.
+visual pagination correctness; those still require source review and opening
+the final DOCX in Word.
 """
 
 from __future__ import annotations
@@ -272,7 +273,7 @@ def main():
         "pass": not issues,
         "scope": (
             "Enabled machine checks only; manually verify completeness, hierarchy, "
-            "insight quality, facts and every rendered page."
+            "insight quality, facts and the final DOCX in Word."
         ),
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
