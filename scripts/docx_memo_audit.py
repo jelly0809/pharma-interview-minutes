@@ -31,6 +31,10 @@ FORBIDDEN = (
     "项目组认为",
     "交流口径称",
     "会议口径称",
+    "访谈中",
+    "本次访谈",
+    "材料估计",
+    "材料给出",
     "交流中称",
     "交流显示",
     "会上推测",
@@ -52,6 +56,19 @@ SECTION_RE = re.compile(r"^\d+[.、]\s*")
 SUBSECTION_RE = re.compile(r"^\d+\.\d+\s*")
 BULLET_RE = re.compile(r"^[•·]\s*")
 TITLE_BLUE = "2F5496"
+VAGUE_PHRASES = (
+    "重要背景",
+    "共同拉动",
+    "共同驱动",
+    "明显差异",
+    "相对稳健",
+    "重要来源",
+    "重要承接端",
+    "持续推进",
+    "阶段性转移",
+    "值得关注",
+    "面临挑战",
+)
 
 
 def load_doc(path: Path):
@@ -201,9 +218,27 @@ def main():
     if not text.strip():
         issues.append("Document body is empty")
 
-    forbidden_hits = {phrase: text.count(phrase) for phrase in FORBIDDEN if phrase in text}
+    transcript_heading = next(
+        (
+            index
+            for index, paragraph in enumerate(paragraphs)
+            if paragraph.style.name.startswith("Heading") and "逐字稿" in paragraph.text
+        ),
+        len(paragraphs),
+    )
+    memo_text = "\n".join(paragraph.text for paragraph in paragraphs[:transcript_heading])
+
+    forbidden_hits = {
+        phrase: memo_text.count(phrase) for phrase in FORBIDDEN if phrase in memo_text
+    }
     if forbidden_hits:
         issues.append("Forbidden role-attribution or verification phrases found")
+
+    vague_hits = {
+        phrase: memo_text.count(phrase) for phrase in VAGUE_PHRASES if phrase in memo_text
+    }
+    if vague_hits:
+        warnings.append("Vague analyst phrases found; replace with concrete facts or scope")
 
     part_titles = [
         paragraph
@@ -264,6 +299,7 @@ def main():
         "part_titles": [paragraph.text for paragraph in part_titles],
         "numbered_heading_candidates": numbered_titles,
         "forbidden_hits": forbidden_hits,
+        "vague_phrase_hits": vague_hits,
         "missing_source_tokens": missing_tokens,
         "allowed_missing_tokens": sorted(allowed),
         "missing_required_terms": required_missing,
