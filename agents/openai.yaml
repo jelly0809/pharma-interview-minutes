@@ -1,0 +1,6 @@
+interface:
+  display_name: "药企访谈纪要"
+  short_description: "把医药行业访谈整理为结论式纪要和同文档逐字稿，并输出指定版式的 Word"
+  default_prompt: "使用 $pharma-interview-minutes 整理这份药企访谈。先核对专名，按大话题和专家原有分点组织，标题写具体结论，每个独立点单独列 bullet，保留完整信息，最后输出前半为访谈纪要、后半为逐字稿的 Word 文档。"
+policy:
+  allow_implicit_invocation: true
